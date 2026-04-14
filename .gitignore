@@ -1,0 +1,6 @@
+/.env
+/certs
+/dist
+/firebase-service-account.json
+/kafka-certs
+/node_modules
