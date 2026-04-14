@@ -15,7 +15,7 @@ export interface IDriver extends Document {
 const DriverSchema: Schema = new Schema({
   username: { type: String, required: true },
   email: { type: String, required: true, unique: true },
-  mobileNumber: { type: String, required: true },
+  mobileNumber: { type: String, required: true, default: 'not_set' },
   vehicleDetails: { type: String, required: true },
   isAvailable: { type: Boolean, default: true },
   lastLocation: {

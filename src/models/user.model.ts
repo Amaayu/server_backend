@@ -9,7 +9,7 @@ export interface IUser extends Document {
 const UserSchema: Schema = new Schema({
   username: { type: String, required: true },
   email: { type: String, required: true, unique: true },
-  mobileNumber: { type: String, required: true },
+  mobileNumber: { type: String, required: true, default: 'not_set' },
 }, { timestamps: true });
 
 export const UserModel = mongoose.model<IUser>('User', UserSchema);
