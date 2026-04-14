@@ -7,11 +7,11 @@ import { sendOtp } from './otp.service';
 export const registerUserOtp = async (username: string, email: string, mobileNumber: string): Promise<void> => {
   // We can upsert user or just send OTP and create user later.
   // We'll create or update user only after OTP verification as per common flows.
-  await sendOtp(email);
+  await sendOtp(email, { username, mobileNumber });
 };
 
 export const registerDriverOtp = async (username: string, email: string, mobileNumber: string, vehicleDetails: string): Promise<void> => {
-  await sendOtp(email);
+  await sendOtp(email, { username, mobileNumber });
 };
 
 export const verifyUserRegistration = async (email: string, mobileNumber?: string, username?: string): Promise<{ id: string, username: string, token: string }> => {

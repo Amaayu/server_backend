@@ -16,13 +16,17 @@ export const verifyOtp = async (req: Request, res: Response, next: NextFunction)
   try {
     const { email, otp } = req.body;
     
-    const isValid = await otpService.verifyOtp(email, otp);
+    const { isValid, metadata } = await otpService.verifyOtp(email, otp);
     if (!isValid) {
       res.status(400).json({ success: false, message: "Invalid or expired OTP" });
       return;
     }
 
-    const { id, username: verifiedName, token } = await authService.verifyUserRegistration(email, req.body.mobileNumber);
+    const { id, username: verifiedName, token } = await authService.verifyUserRegistration(
+      email, 
+      metadata?.mobileNumber, 
+      metadata?.username
+    );
 
     res.json({
       success: true,

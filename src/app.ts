@@ -11,6 +11,9 @@ import rideRoutes from './routes/ride.routes';
 
 const app: Application = express();
 
+// Trust Nginx proxy for real client IP and Rate Limiting
+app.set('trust proxy', 1);
+
 // Security and Parsing
 app.use(helmet());
 app.use(corsMiddleware);
